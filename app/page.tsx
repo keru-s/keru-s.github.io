@@ -1,276 +1,45 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, Mic2, UserRound } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 import { FootprintCarousel } from "@/components/footprint-carousel";
-import { GitHubIcon } from "@/components/github-icon";
-import { HeroBackground } from "@/components/hero-background";
-import { EnterLine, FadeIn, Reveal } from "@/components/reveal";
-import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
 import { formatArticleDate, getFeaturedArticles } from "@/lib/articles";
+import {
+  capabilityProofs,
+  projectProofs,
+  projectSummaries,
+  strengths
+} from "@/lib/home-content";
 import { footprints, profile, projects } from "@/lib/site-content";
-import { cn } from "@/lib/utils";
-
-const sectionClass = "panel rounded-3xl px-6 py-8 sm:px-10 sm:py-10";
-const eyebrowClass =
-  "flex items-center gap-2 text-xs font-medium tracking-[0.25em] text-accent";
-const accentLineClass =
-  "mt-4 h-px w-14 bg-gradient-to-r from-accent/60 to-transparent";
-const cardClass =
-  "block rounded-2xl border border-white/[0.07] bg-white/[0.02] transition duration-300 hover:-translate-y-0.5 hover:border-white/[0.14] hover:bg-white/[0.04]";
 
 export default async function HomePage() {
   const articles = await getFeaturedArticles();
 
   return (
-    <main className="relative">
-      <div className="mx-auto flex max-w-5xl flex-col gap-6 px-4 pb-10 pt-24 sm:px-6 sm:pb-12 sm:pt-28 lg:px-8">
-        <Reveal>
-          <section className={cn(sectionClass, "overflow-hidden py-10 sm:py-14")}>
-            <HeroBackground />
-            <div className="relative">
-              <FadeIn>
-                <div className="flex items-center gap-4">
-                  <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-1 ring-white/10 sm:h-16 sm:w-16">
-                    <Image
-                      src="/images/profile-songkeru.webp"
-                      alt="宋科儒个人头像"
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 640px) 56px, 64px"
-                      priority
-                    />
-                  </div>
-                  <p className={eyebrowClass}>个人主页</p>
-                </div>
-              </FadeIn>
-              <FadeIn delay={0.08}>
-                <h1 className="mt-6 text-4xl font-semibold tracking-tight text-white sm:text-6xl">
-                  {profile.name}
-                </h1>
-              </FadeIn>
-              <FadeIn delay={0.16}>
-                <p className="mt-4 text-lg text-muted-foreground sm:text-xl">
-                  让 AI 在真实业务里跑起来
-                </p>
-              </FadeIn>
-              <FadeIn delay={0.24}>
-                <div className="mt-6 flex flex-wrap items-center gap-2.5">
-                  <Badge variant="secondary">AI 研发工程师</Badge>
-                  <Badge variant="outline">阿里国际 Java 工程师</Badge>
-                  <Badge variant="outline">7 年开发经验</Badge>
-                </div>
-              </FadeIn>
+    <div className="neumorphic-home">
+      <a className="skip-link" href="#content">跳至主要内容</a>
+      <main id="content" tabIndex={-1}>
+        <section className="c-hero">
+          <div className="c-hero__copy"><h1>把复杂问题，<br />做成清晰的产品。</h1><p>我擅长把复杂业务问题拆开，把模型、工程和交互整合成真正能用的产品。</p><a href="#work">看看我做出的产品 <ArrowUpRight size={17} /></a></div>
+          <div className="c-profile"><div><Image src="/images/profile-songkeru.webp" alt="宋科儒个人头像" fill priority sizes="96px" /></div><h2>宋科儒</h2><p>AI 研发工程师</p><span>阿里国际电商核心链路 5 年经验<br />主导 0 → 1 商品 Agent<br />连续 4 年优秀绩效</span></div>
+        </section>
 
-              <FadeIn delay={0.32}>
-                <div className="mt-12 border-t border-white/[0.06] pt-8">
-                  <div className={eyebrowClass}>
-                    <UserRound className="h-3.5 w-3.5" />
-                    个人介绍
-                  </div>
-                  <p className="mt-4 max-w-3xl text-base leading-8 text-muted-foreground">
-                    {profile.summary}
-                  </p>
-                </div>
-              </FadeIn>
+        <section className="c-strengths" aria-label="核心能力与证据">{strengths.map((item, index) => <article className="c-strengths__detail" key={item.title}><strong>{capabilityProofs[index]}</strong><h2>{item.title}</h2><p>{index === 0 ? "面向东南亚电商商品业务，完成从模型选型到业务适配的完整实践，让 LLM 真正解决商品问答问题。" : item.summary}</p><span>{index === 0 ? "覆盖模型选型、Prompt、SFT、推理优化、多模态接入与自动化评测。" : item.evidence}</span></article>)}</section>
 
-              <FadeIn delay={0.4}>
-                <div className="mt-10 border-t border-white/[0.06] pt-8">
-                  <p className={eyebrowClass}>履历</p>
-                  <ol className="mt-5 divide-y divide-white/[0.06]">
-                    {profile.career.map((item, index) => (
-                      <li key={item} className="flex gap-5 py-4 first:pt-0 last:pb-0">
-                        <span className="mt-1.5 shrink-0 font-mono text-xs text-muted">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <p className="text-sm leading-7 text-muted-foreground sm:text-base">
-                          {item}
-                        </p>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              </FadeIn>
-            </div>
-          </section>
-        </Reveal>
+        <section id="work" className="c-work">
+          <div className="c-section-title"><h2>代表项目</h2><p>每一个产品，都从一个具体问题开始。</p></div>
+          <div className="c-featured">{projects.slice(0, 2).map((project, index) => <article key={project.title}><div className="c-video"><video src={project.video} controls playsInline preload="metadata" aria-label={`${project.title}演示视频`} /></div><div className="c-project__copy"><a href={project.href} target="_blank" rel="noreferrer"><h3>{project.title}</h3><ArrowUpRight /></a><p>{projectSummaries[index]}</p><dl><div><dt>问题</dt><dd>{projectProofs[index].challenge}</dd></div><div><dt>交付</dt><dd>{projectProofs[index].proof}</dd></div></dl></div></article>)}</div>
+          <div className="c-project-list">{projects.slice(2).map((project, index) => <article key={project.title}><div><h3>{project.title}</h3><ul>{project.highlights.map((item) => <li key={item}>{item}</li>)}</ul></div><p>{projectSummaries[index + 2]}</p><a href={project.href} target="_blank" rel="noreferrer" aria-label={`查看${project.title}仓库`}><ArrowUpRight /></a></article>)}</div>
+        </section>
 
-        <Reveal>
-          <section id="projects" className={sectionClass}>
-            <div className={eyebrowClass}>
-              <GitHubIcon className="h-3.5 w-3.5" />
-              coding 仓库
-            </div>
-            <h2 className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-              代表项目
-            </h2>
-            <EnterLine className={accentLineClass} delay={0.1} />
-            <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
-              相关仓库
-            </p>
+        <section id="output" className="c-output">
+          <div className="c-section-title"><h2>公开输出</h2><p>把做过的事情讲清楚，把有用的经验留下来。</p></div>
+          <div className="c-talks">{footprints.map((item) => <article key={item.title}><div className="c-talk__media"><FootprintCarousel images={item.images} imageAlt={item.imageAlt} /></div><div><span>{item.stage} · {item.date}</span><h3>{item.title}</h3><h4>{item.theme}</h4><p>{item.description}</p>{item.actions?.length ? <div className="c-links">{item.actions.map((action) => <Link key={action.label} href={action.href} target={action.external ? "_blank" : undefined} rel={action.external ? "noreferrer" : undefined}>{action.label}<ArrowUpRight size={14} /></Link>)}</div> : null}</div></article>)}</div>
+          <div className="c-notes"><div className="c-section-title"><h2>技术文章</h2><Link href="/articles">全部文章 <ArrowUpRight size={15} /></Link></div>{articles.map((article) => <Link href={`/articles/${article.slug}`} key={article.slug}><time>{formatArticleDate(article.publishedAt)}</time><h3>{article.title}</h3><p>{article.summary}</p><ArrowUpRight /></Link>)}</div>
+        </section>
 
-            <div className="mt-8 space-y-4">
-              {projects.map((project, index) => (
-                <Reveal key={project.title} delay={Math.min(index * 0.06, 0.3)} y={10}>
-                  <div className={cn(cardClass, "group p-5 sm:p-6")}>
-                    <Link
-                      href={project.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="block"
-                    >
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <h3 className="text-lg font-semibold tracking-tight text-white sm:text-xl">
-                            {project.title}
-                          </h3>
-                          <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
-                            {project.description}
-                          </p>
-                        </div>
-                        <ArrowUpRight className="mt-1.5 h-4 w-4 shrink-0 text-muted transition group-hover:text-white" />
-                      </div>
-                      <div className="mt-4 flex flex-wrap gap-2">
-                        {project.highlights.map((highlight) => (
-                          <Badge key={highlight} variant="secondary">
-                            {highlight}
-                          </Badge>
-                        ))}
-                      </div>
-                    </Link>
-                    {project.video ? (
-                      <video
-                        src={project.video}
-                        controls
-                        playsInline
-                        preload="metadata"
-                        className="mt-4 w-full rounded-xl border border-white/[0.07] bg-black/40"
-                      />
-                    ) : null}
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </section>
-        </Reveal>
-
-        <Reveal>
-          <section id="footprints" className={sectionClass}>
-            <div className={eyebrowClass}>
-              <Mic2 className="h-3.5 w-3.5" />
-              技术足迹
-            </div>
-            <h2 className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-              公开输出与现场分享
-            </h2>
-            <EnterLine className={accentLineClass} delay={0.1} />
-            <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
-              大会分享、行业活动、公众号文章
-            </p>
-            <div className="mt-8 space-y-5">
-              {footprints.map((item, index) => (
-                <Reveal key={item.title} delay={Math.min(index * 0.08, 0.32)} y={10}>
-                  <article className="overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.02]">
-                    <FootprintCarousel images={item.images} imageAlt={item.imageAlt} />
-                    <div className="space-y-4 p-5 sm:p-6">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <Badge variant="secondary">{item.stage}</Badge>
-                        <span className="font-mono text-xs uppercase tracking-[0.25em] text-muted">
-                          {item.date}
-                        </span>
-                      </div>
-                      <div>
-                        <h3 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                          {item.title}
-                        </h3>
-                        <p className="mt-3 text-sm leading-7 text-white/85 sm:text-base">
-                          主题：{item.theme}
-                        </p>
-                        <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
-                          {item.description}
-                        </p>
-                      </div>
-                      {item.actions?.length ? (
-                        <div className="flex flex-wrap gap-3">
-                          {item.actions.map((action) => (
-                            <Link
-                              key={`${item.title}-${action.label}`}
-                              href={action.href}
-                              target={action.external ? "_blank" : undefined}
-                              rel={action.external ? "noreferrer" : undefined}
-                              className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.09] bg-white/[0.03] px-4 py-2 text-sm text-white/85 transition hover:border-white/[0.16] hover:bg-white/[0.06] hover:text-white"
-                            >
-                              {action.label}
-                              <ArrowUpRight className="h-3.5 w-3.5" />
-                            </Link>
-                          ))}
-                        </div>
-                      ) : null}
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </section>
-        </Reveal>
-
-        <Reveal>
-          <section id="thinking" className={sectionClass}>
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <div className={eyebrowClass}>
-                  <BookOpen className="h-3.5 w-3.5" />
-                  技术思考
-                </div>
-                <h2 className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                  个人日常工作思考
-                </h2>
-                <EnterLine className={accentLineClass} delay={0.1} />
-                <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
-                  在 AI 时代的编程思考
-                </p>
-              </div>
-              <Link
-                href="/articles"
-                className={buttonVariants({ variant: "ghost", size: "sm" })}
-              >
-                查看全部文章
-              </Link>
-            </div>
-
-            <div className="mt-8 space-y-4">
-              {articles.map((article, index) => (
-                <Reveal key={article.slug} delay={Math.min(index * 0.06, 0.3)} y={10}>
-                  <Link
-                    href={`/articles/${article.slug}`}
-                    className={cn(cardClass, "group p-5 sm:p-6")}
-                  >
-                    <div className="flex flex-wrap items-center gap-2">
-                      {article.tags.map((tag) => (
-                        <Badge key={tag} variant="outline">
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                    <div className="mt-4 flex items-start justify-between gap-4">
-                      <h3 className="text-lg font-semibold tracking-tight text-white sm:text-xl">
-                        {article.title}
-                      </h3>
-                      <ArrowUpRight className="mt-1.5 h-4 w-4 shrink-0 text-muted transition group-hover:text-white" />
-                    </div>
-                    <p className="mt-2 font-mono text-xs text-muted">
-                      {formatArticleDate(article.publishedAt)}
-                    </p>
-                    <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
-                      {article.summary}
-                    </p>
-                  </Link>
-                </Reveal>
-              ))}
-            </div>
-          </section>
-        </Reveal>
-      </div>
-    </main>
+        <section id="career" className="c-career"><div><h2>职业履历</h2><p>{profile.summary}</p><a href="https://github.com/keru-s" target="_blank" rel="noreferrer"><Github size={17} /> 在 GitHub 持续构建</a></div><ol>{profile.career.map((item) => <li key={item}>{item}</li>)}</ol></section>
+      </main>
+      <footer className="c-footer"><h2>保持好奇，持续交付。</h2><p>宋科儒 · AI 研发工程师</p><a href="#content">回到顶部 ↑</a></footer>
+    </div>
   );
 }

@@ -130,19 +130,19 @@ export const projects: ProjectItem[] = [
     video: "/videos/todo-block-intro.mp4"
   },
   {
-    title: "Humanize Tech Writing",
-    description:
-      "面向 Coding Agent 的中文技术写作 Skill：清除 AI 生造词、工程黑话、英文逐词直译和需要二次解码的隐喻，同时保证语义安全——保留事实、项目术语与 MUST/SHOULD/MAY 强弱语义，并按 README、API 注释、行内注释、changelog 等文档类型应用不同规则。",
-    href: "https://github.com/keru-s/humanize-tech-writing",
-    highlights: ["Agent Skill", "语义安全", "文档类型感知"]
-  },
-  {
     title: "TouchFish 扩展配置器",
     description:
       "面向 ELEKSMAKER 摸鱼二代 / TF05 的 Web Serial 按键配置扩展页面，补齐官方配置器未开放的 F13–F24、macOS 快捷键、自定义组合键与旋钮配置能力。",
     href: "https://github.com/keru-s/touchfish-extended-configurator",
     highlights: ["Web Serial", "硬件协议", "GitHub Pages"],
     video: "/videos/touchfish-promo.mp4"
+  },
+  {
+    title: "Humanize Tech Writing",
+    description:
+      "面向 Coding Agent 的中文技术写作 Skill：清除 AI 生造词、工程黑话、英文逐词直译和需要二次解码的隐喻，同时保证语义安全——保留事实、项目术语与 MUST/SHOULD/MAY 强弱语义，并按 README、API 注释、行内注释、changelog 等文档类型应用不同规则。",
+    href: "https://github.com/keru-s/humanize-tech-writing",
+    highlights: ["Agent Skill", "语义安全", "文档类型感知"]
   },
   {
     title: "Adversarial Review for Agents",
