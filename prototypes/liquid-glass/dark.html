@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="宋科儒个人主页液态玻璃原型 B：深色空间感。">
+  <title>原型 B · 深色空间 | 宋科儒</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./prototype.js" defer></script>
+</head>
+<body class="theme-dark">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7.4A5.8 5.8 0 0 0 19.3 3 5.4 5.4 0 0 0 19.1 0S17.9-.4 15 1.5a13.4 13.4 0 0 0-7 0C5.1-.4 3.9 0 3.9 0a5.4 5.4 0 0 0-.2 3A5.8 5.8 0 0 0 2.2 7c0 5.8 3.5 7 6.8 7.4A4.8 4.8 0 0 0 8 18v4M8 19c-3 .9-3-1.5-4-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <a class="skip-link" href="#content">跳至主要内容</a>
+  <div class="ambient" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb orb-three"></div></div>
+
+  <header class="site-header glass">
+    <nav class="site-nav" aria-label="主导航">
+      <a class="brand" href="#content"><span class="brand-mark">K</span>宋科儒</a>
+      <div class="nav-links"><a href="#work">代表项目</a><a href="#output">公开输出</a><a href="#career">职业履历</a></div>
+      <div class="nav-actions">
+        <a class="github-link" href="https://github.com/keru-s" target="_blank" rel="noreferrer"><svg aria-hidden="true"><use href="#icon-github"/></svg>GitHub</a>
+        <button class="menu-button" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg></button>
+      </div>
+    </nav>
+  </header>
+  <div class="mobile-menu glass" id="mobile-menu" hidden><nav aria-label="移动端导航"><a href="#work">代表项目 <span>↗</span></a><a href="#output">公开输出 <span>↗</span></a><a href="#career">职业履历 <span>↗</span></a><a href="https://github.com/keru-s">GitHub <span>↗</span></a></nav></div>
+
+  <main id="content">
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span>AI 研发工程师 · 7 年研发经验</p>
+        <h1>把复杂问题<br>做成<span>清晰的产品</span></h1>
+        <p class="hero-description">5 年阿里国际电商核心链路经验。主导 0 → 1 商品 Agent，也持续构建 Mac、Web 与 Agent 工具。</p>
+        <dl class="hero-practices" aria-label="核心能力">
+          <div><dt>AI 工程化落地</dt><dd>模型选型、Prompt、SFT、推理优化、多模态接入与自动化评测</dd></div>
+          <div><dt>复杂业务交付</dt><dd>覆盖商品、评价、问答、店铺核心链路，连续 4 年优秀绩效</dd></div>
+          <div><dt>独立产品构建</dt><dd>SwiftUI、Web Serial、Agent Skills 与 NAS 自动化编排</dd></div>
+        </dl>
+      </div>
+      <aside class="hero-profile profile-card glass-card" aria-label="个人简介">
+        <div class="profile-top"><div class="avatar-wrap"><img class="avatar" src="/public/images/profile-songkeru.webp" alt="宋科儒个人头像"></div></div>
+        <h2>宋科儒</h2><p class="profile-role">AI 研发工程师</p>
+        <p class="profile-bio">专注大模型工程化落地与行业解决方案研发，云栖大会、AiDD 研发数字峰会分享嘉宾。</p>
+        <dl class="profile-stats" aria-label="职业数据"><div><dt>7 年</dt><dd>研发经验</dd></div><div><dt>5 年</dt><dd>阿里国际电商</dd></div><div><dt>0 → 1</dt><dd>商品 Agent</dd></div><div><dt>3000+</dt><dd>内部直播同时在线</dd></div></dl>
+        <div class="profile-tags"><span class="tag">LLM 应用</span><span class="tag">Agent</span><span class="tag">研发工具</span></div>
+        <div class="profile-foot"><span class="status-dot"></span>阿里云开发者公众号作者</div>
+      </aside>
+    </section>
+
+    <section class="section section-work container" id="work" aria-labelledby="work-title">
+      <div class="section-heading"><div><p class="section-kicker">Selected work · 4 projects</p><h2 id="work-title">个人项目</h2></div><p>从真实问题出发，独立完成设计、开发并公开源码。</p></div>
+      <div class="featured-grid">
+        <article class="project-card glass-card"><div class="project-media"><video src="/public/videos/todo-block-intro.mp4" controls playsinline preload="metadata" aria-label="Mac 原生 Todo APP 演示视频"></video></div><div class="project-copy"><div class="project-title-row"><h3>Mac 原生 Todo APP</h3><a class="round-link" href="https://github.com/keru-s/todo-block" target="_blank" rel="noreferrer" aria-label="查看 Mac 原生 Todo APP 仓库"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></a></div><p>支持 4 层任务嵌套、键盘优先操作、按日期自动分组、菜单栏与主窗口同步，以及撤销重做和拖拽排序。</p><div class="profile-tags"><span class="tag">SwiftUI / AppKit</span><span class="tag">SwiftData</span><span class="tag">键盘优先</span></div></div></article>
+        <article class="project-card glass-card"><div class="project-media"><video src="/public/videos/touchfish-promo.mp4" controls playsinline preload="metadata" aria-label="TouchFish 扩展配置器演示视频"></video></div><div class="project-copy"><div class="project-title-row"><h3>TouchFish 扩展配置器</h3><a class="round-link" href="https://github.com/keru-s/touchfish-extended-configurator" target="_blank" rel="noreferrer" aria-label="查看 TouchFish 扩展配置器仓库"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></a></div><p>通过 Web Serial 直接连接硬件，开放 F13–F24、macOS 快捷键、自定义组合键与旋钮配置。</p><div class="profile-tags"><span class="tag">Web Serial</span><span class="tag">硬件协议</span><span class="tag">GitHub Pages</span></div></div></article>
+      </div>
+      <div class="secondary-projects">
+        <article class="secondary-project glass-card"><div class="project-title-row"><h3>Humanize Tech Writing</h3><a class="round-link" href="https://github.com/keru-s/humanize-tech-writing" target="_blank" rel="noreferrer" aria-label="查看 Humanize Tech Writing 仓库"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></a></div><p>中文技术写作 Skill：减少生造词、直译和黑话，同时保留事实、专业术语与文档强弱语义。</p><div class="profile-tags"><span class="tag">Agent Skill</span><span class="tag">语义安全</span><span class="tag">文档类型感知</span></div></article>
+        <article class="secondary-project glass-card"><div class="project-title-row"><h3>QQ Mediary Stack</h3><a class="round-link" href="https://github.com/keru-s/qq-mediary-stack" target="_blank" rel="noreferrer" aria-label="查看 QQ Mediary Stack 仓库"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></a></div><p>NAS 一体化编排：在 QQ 发送片名后，自动完成资源搜索、网盘转存、STRM 生成、刮削播放与剧集追更。</p><div class="profile-tags"><span class="tag">NAS 编排</span><span class="tag">QQ 机器人</span><span class="tag">自动化追更</span></div></article>
+      </div>
+    </section>
+
+    <section class="section container" id="output" aria-labelledby="output-title">
+      <div class="section-heading"><div><p class="section-kicker">Writing & speaking</p><h2 id="output-title">公开输出</h2></div><p>公开演讲、技术写作与内部分享，保留实践中的决策和排查过程。</p></div>
+      <div class="talks-grid">
+        <article class="talk-card glass-card"><div class="talk-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="2025 云栖大会图片轮播">
+          <div class="carousel-controls"><button type="button" data-direction="previous" aria-label="上一张云栖大会图片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" data-direction="next" aria-label="下一张云栖大会图片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+          <span class="carousel-counter" aria-hidden="true">1 / 8</span>
+          <div class="carousel-track" tabindex="0" role="group" aria-label="云栖大会图片列表">
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="第 1 张，共 8 张"><img src="/public/images/footprints/yunqi-2025-0.webp" alt="2025 云栖大会现场照片，第 1 张"></figure>
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="第 2 张，共 8 张"><img src="/public/images/footprints/yunqi-2025-1.webp" alt="2025 云栖大会现场照片，第 2 张" loading="lazy"></figure>
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="第 3 张，共 8 张"><img src="/public/images/footprints/yunqi-2025-2.webp" alt="2025 云栖大会现场照片，第 3 张" loading="lazy"></figure>
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="第 4 张，共 8 张"><img src="/public/images/footprints/yunqi-2025-3.webp" alt="2025 云栖大会现场照片，第 4 张" loading="lazy"></figure>
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="第 5 张，共 8 张"><img src="/public/images/footprints/yunqi-2025-4.webp" alt="2025 云栖大会现场照片，第 5 张" loading="lazy"></figure>
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="第 6 张，共 8 张"><img src="/public/images/footprints/yunqi-2025-5.webp" alt="2025 云栖大会现场照片，第 6 张" loading="lazy"></figure>
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="第 7 张，共 8 张"><img src="/public/images/footprints/yunqi-2025-6.webp" alt="2025 云栖大会现场照片，第 7 张" loading="lazy"></figure>
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="第 8 张，共 8 张"><img src="/public/images/footprints/yunqi-2025-7.webp" alt="2025 云栖大会现场照片，第 8 张" loading="lazy"></figure>
+          </div>
+          <nav class="carousel-markers" aria-label="选择云栖大会图片"></nav>
+          <button class="carousel-autoplay" type="button" aria-label="暂停云栖大会自动轮播"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
+          <p class="visually-hidden" role="status" aria-live="polite"></p>
+        </div><div class="talk-copy"><p class="talk-meta">2025 · 线下大会 · 云栖大会分享嘉宾</p><h3>《穿越代码迷宫，交付快人一步》</h3><p>介绍复杂项目中如何使用 Qoder 建立心智地图，提升需求交付效率。</p></div></article>
+        <article class="talk-card glass-card"><div class="talk-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="AiDD 深圳站图片轮播">
+          <div class="carousel-controls"><button type="button" data-direction="previous" aria-label="上一张 AiDD 图片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" data-direction="next" aria-label="下一张 AiDD 图片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+          <span class="carousel-counter" aria-hidden="true">1 / 8</span>
+          <div class="carousel-track" tabindex="0" role="group" aria-label="AiDD 图片列表">
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="第 1 张，共 8 张"><img src="/public/images/footprints/aidd-shenzhen-0.webp" alt="AiDD 深圳站现场照片，第 1 张"></figure>
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="第 2 张，共 8 张"><img src="/public/images/footprints/aidd-shenzhen-1.webp" alt="AiDD 深圳站现场照片，第 2 张" loading="lazy"></figure>
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="第 3 张，共 8 张"><img src="/public/images/footprints/aidd-shenzhen-2.webp" alt="AiDD 深圳站现场照片，第 3 张" loading="lazy"></figure>
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="第 4 张，共 8 张"><img src="/public/images/footprints/aidd-shenzhen-3.webp" alt="AiDD 深圳站现场照片，第 4 张" loading="lazy"></figure>
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="第 5 张，共 8 张"><img src="/public/images/footprints/aidd-shenzhen-4.webp" alt="AiDD 深圳站现场照片，第 5 张" loading="lazy"></figure>
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="第 6 张，共 8 张"><img src="/public/images/footprints/aidd-shenzhen-5.webp" alt="AiDD 深圳站现场照片，第 6 张" loading="lazy"></figure>
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="第 7 张，共 8 张"><img src="/public/images/footprints/aidd-shenzhen-6.webp" alt="AiDD 深圳站现场照片，第 7 张" loading="lazy"></figure>
+            <figure class="carousel-slide" role="group" aria-roledescription="slide" aria-label="第 8 张，共 8 张"><img src="/public/images/footprints/aidd-shenzhen-7.webp" alt="AiDD 深圳站现场照片，第 8 张" loading="lazy"></figure>
+          </div>
+          <nav class="carousel-markers" aria-label="选择 AiDD 图片"></nav>
+          <button class="carousel-autoplay" type="button" aria-label="暂停 AiDD 自动轮播"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
+          <p class="visually-hidden" role="status" aria-live="polite"></p>
+        </div><div class="talk-copy"><p class="talk-meta">2025 · 线下分享 · AiDD 研发数字峰会深圳站</p><h3>《穿越代码迷宫，交付快人一步》</h3><p>分享十年老项目中的 AI Coding 实践，以及如何建立项目心智地图。</p><div class="talk-links"><a href="https://www.aidd.vip/DCZC-2025sz" target="_blank" rel="noreferrer">活动介绍<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a><a href="https://www.bilibili.com/video/BV1pQrnBYEaq" target="_blank" rel="noreferrer">现场视频<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a></div></div></article>
+      </div>
+      <div class="output-detail-grid">
+        <div class="notes-panel glass-card"><div class="notes-heading"><h3>技术文章</h3><a href="https://keru-s.github.io/articles">全部文章<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
+          <a class="note-link note-link-compact" href="https://keru-s.github.io/articles/agent-ui-architecture"><time>2026.11.29</time><h4>Agent 能做，不代表该交给 Agent：聊聊 Agent UI 的职责边界</h4><svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+          <a class="note-link note-link-compact" href="https://keru-s.github.io/articles/agent-engineering-experience"><time>2026.11.29</time><h4>Agent 工程实践：Skill、MCP 与 CLI 怎么分工</h4><svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+          <a class="note-link note-link-compact" href="https://keru-s.github.io/articles/a2a-context-design"><time>2026.11.29</time><h4>Agent 之间传递上下文，不要每轮都传完整聊天记录</h4><svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+          <a class="note-link note-link-compact" href="https://keru-s.github.io/articles/agent-guardrails-boundaries"><time>2026.11.29</time><h4>给 Agent 加护栏，为什么反而制造了新的错误？</h4><svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+          <a class="note-link note-link-compact" href="https://keru-s.github.io/articles/agent-image-source-verification"><time>2026.11.29</time><h4>Agent 为什么总用错图片链接：从提示词约束到来源校验</h4><svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+          <a class="note-link note-link-compact" href="https://keru-s.github.io/articles/vllm-prefix-cache-slowdown"><time>2026.09.07</time><h4>一次批量推理变慢的排查：为什么提示词能复用，模型却还在重复计算</h4><svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        </div>
+        <aside class="more-output glass-card" aria-labelledby="more-output-title"><p class="section-kicker">More output</p><h3 id="more-output-title">更多公开输出</h3>
+          <article><span>阿里云开发者公众号 · 2025.01</span><h4>《JDK11 升级后竟让内存利用率飙升到 90% 以上》</h4><p>介绍 JVM 内存回收机制，以及升级到 JDK11 后需要调整的 G1GC 参数。</p><a href="https://mp.weixin.qq.com/s/-GcKchuSEjn46BEDM8bnGA" target="_blank" rel="noreferrer">阅读原文<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a></article>
+          <article><span>阿里集团内部分享 · 2025</span><h4>《让 AI 替你干体力活》</h4><p>介绍如何使用内部工具提升研发效率，直播同时在线 3000+。</p><a href="https://zhuanlan.zhihu.com/p/1987571817444034394" target="_blank" rel="noreferrer">查看分享内容<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a></article>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section container" id="career" aria-labelledby="career-title"><div class="career-card glass-card"><div><p class="section-kicker">Experience</p><h2 id="career-title">职业履历</h2><p>拥有 7 年开发经验，先后在顺丰工作 2 年、在阿里工作 5 年。现专注于大模型工程化落地与行业解决方案研发。</p></div><ol class="career-list"><li>阿里国际电商核心链路 5 年，覆盖商品、评价、问答与店铺等关键业务，连续 4 年获评优秀绩效。</li><li>受邀在 2025 云栖大会、AiDD 研发数字峰会及阿里集团内部直播分享 AI Coding 实践。</li><li>具备从模型选型、Prompt、SFT 微调到推理优化、多模态接入和自动化评测的完整实践。</li></ol></div></section>
+  </main>
+  <footer class="site-footer container"><div><h2>保持好奇，持续交付。</h2><p>宋科儒 · 4 个开源项目 · AI 研发工程师</p></div><a href="#content">回到顶部 ↑</a></footer>
+  <nav class="prototype-dock glass" aria-label="原型切换"><a class="overview-link" href="./index.html">总览</a><a href="./clear.html">A 清透</a><a href="./dark.html" aria-current="page">B 深色</a><a href="./aurora.html">C 极光</a></nav>
+</body>
+</html>

@@ -16,6 +16,7 @@ export default function RootLayout({
   return (
     <html lang="zh-CN" className="dark" suppressHydrationWarning>
       <body>
+        <div className="ambient" aria-hidden="true"><div className="orb orb-one" /><div className="orb orb-two" /><div className="orb orb-three" /></div>
         <Navbar />
         {children}
       </body>

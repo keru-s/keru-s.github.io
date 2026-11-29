@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="宋科儒个人主页液态玻璃原型 A：浅色清透。">
+  <title>原型 A · 浅色清透 | 宋科儒</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./prototype.js" defer></script>
+</head>
+<body class="theme-clear">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7.4A5.8 5.8 0 0 0 19.3 3 5.4 5.4 0 0 0 19.1 0S17.9-.4 15 1.5a13.4 13.4 0 0 0-7 0C5.1-.4 3.9 0 3.9 0a5.4 5.4 0 0 0-.2 3A5.8 5.8 0 0 0 2.2 7c0 5.8 3.5 7 6.8 7.4A4.8 4.8 0 0 0 8 18v4M8 19c-3 .9-3-1.5-4-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24"><path d="m12 3-1.7 4.3L6 9l4.3 1.7L12 15l1.7-4.3L18 9l-4.3-1.7L12 3ZM5 16l-.8 2.2L2 19l2.2.8L5 22l.8-2.2L8 19l-2.2-.8L5 16Zm14-3-1 2.5-2.5 1 2.5 1 1 2.5 1-2.5 2.5-1-2.5-1-1-2.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Zm-9 10 9 5 9-5M3 17l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-pen" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <a class="skip-link" href="#content">跳至主要内容</a>
+  <div class="ambient" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb orb-three"></div></div>
+
+  <header class="site-header glass">
+    <nav class="site-nav" aria-label="主导航">
+      <a class="brand" href="#content"><span class="brand-mark">K</span>宋科儒</a>
+      <div class="nav-links"><a href="#work">代表项目</a><a href="#output">公开输出</a><a href="#career">职业履历</a></div>
+      <div class="nav-actions">
+        <a class="github-link" href="https://github.com/keru-s" target="_blank" rel="noreferrer"><svg aria-hidden="true"><use href="#icon-github"/></svg>GitHub</a>
+        <button class="menu-button" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg></button>
+      </div>
+    </nav>
+  </header>
+  <div class="mobile-menu glass" id="mobile-menu" hidden><nav aria-label="移动端导航"><a href="#work">代表项目 <span>↗</span></a><a href="#output">公开输出 <span>↗</span></a><a href="#career">职业履历 <span>↗</span></a><a href="https://github.com/keru-s">GitHub <span>↗</span></a></nav></div>
+
+  <main id="content">
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span>AI Engineering · Product Craft</p>
+        <h1>把复杂问题<br>做成<span>清晰的产品</span></h1>
+        <p class="hero-description">我主要做 AI 应用研发，工作涉及商品业务、Agent 和研发工具。从真实问题出发，把模型能力变成稳定、好用的产品。</p>
+        <div class="hero-actions"><a class="button button-primary" href="#work">看看我做出的产品<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a><a class="button" href="#output">阅读技术文章</a></div>
+        <ul class="metrics" aria-label="职业亮点"><li><strong>7 年</strong><span>研发经验</span></li><li><strong>0 → 1</strong><span>商品 Agent</span></li><li><strong>连续 4 年</strong><span>优秀绩效</span></li></ul>
+      </div>
+      <aside class="hero-profile profile-card glass-card" aria-label="个人简介">
+        <div class="profile-top"><div class="avatar-wrap"><img class="avatar" src="/public/images/profile-songkeru.webp" alt="宋科儒个人头像"></div></div>
+        <h2>宋科儒</h2><p class="profile-role">AI 研发工程师</p>
+        <p class="profile-bio">阿里国际电商核心链路 5 年经验，专注大模型工程化落地与行业解决方案研发。</p>
+        <div class="profile-tags"><span class="tag">LLM 应用</span><span class="tag">Agent</span><span class="tag">研发工具</span></div>
+        <div class="profile-foot"><span class="status-dot"></span>保持好奇，持续交付</div>
+      </aside>
+    </section>
+
+    <section class="section container" aria-labelledby="capabilities-title">
+      <div class="section-heading"><div><p class="section-kicker">What I do</p><h2 id="capabilities-title">从业务问题到完整交付</h2></div><p>模型、工程和表达相互配合，让 AI 能力真正进入产品。</p></div>
+      <div class="capability-grid">
+        <article class="capability-card glass-card"><div class="capability-number"><span>01 / AI PRODUCT</span><span class="capability-icon"><svg aria-hidden="true"><use href="#icon-spark"/></svg></span></div><h3>在真实业务里落地 AI</h3><p>负责东南亚电商场景中的商品问答，从模型选择到业务适配，把 LLM 能力用到商品业务里。</p><span class="capability-proof">模型选型 · Prompt · SFT · 推理优化 · 自动化评测</span></article>
+        <article class="capability-card glass-card"><div class="capability-number"><span>02 / INDEPENDENT BUILD</span><span class="capability-icon"><svg aria-hidden="true"><use href="#icon-layers"/></svg></span></div><h3>独立构建与完整交付</h3><p>把实际遇到的问题做成能运行的工具，并公开源码和演示，覆盖 Mac、Web 与 Agent 工具。</p><span class="capability-proof">macOS 原生应用 · Web Serial · Agent Skills</span></article>
+        <article class="capability-card glass-card"><div class="capability-number"><span>03 / SHARED KNOWLEDGE</span><span class="capability-icon"><svg aria-hidden="true"><use href="#icon-pen"/></svg></span></div><h3>写作、分享与经验整理</h3><p>把实践中的问题和解决方法写下来，通过公开分享和技术文章讲清楚决策过程。</p><span class="capability-proof">云栖大会 · AiDD · 阿里云开发者文章</span></article>
+      </div>
+    </section>
+
+    <section class="section section-work container" id="work" aria-labelledby="work-title">
+      <div class="section-heading"><div><p class="section-kicker">Selected work</p><h2 id="work-title">代表项目</h2></div><p>这些项目都源于我遇到的真实问题。</p></div>
+      <div class="featured-grid">
+        <article class="project-card glass-card"><div class="project-media"><video src="/public/videos/todo-block-intro.mp4" controls playsinline preload="metadata" aria-label="Mac 原生 Todo APP 演示视频"></video></div><div class="project-copy"><div class="project-title-row"><h3>Mac 原生 Todo APP</h3><a class="round-link" href="https://github.com/keru-s/todo-block" target="_blank" rel="noreferrer" aria-label="查看 Mac 原生 Todo APP 仓库"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></a></div><p>支持 4 层任务嵌套、键盘优先操作、按日期自动分组，以及菜单栏与主窗口实时同步。</p><div class="profile-tags"><span class="tag">SwiftUI / AppKit</span><span class="tag">SwiftData</span><span class="tag">键盘优先</span></div></div></article>
+        <article class="project-card glass-card"><div class="project-media"><video src="/public/videos/touchfish-promo.mp4" controls playsinline preload="metadata" aria-label="TouchFish 扩展配置器演示视频"></video></div><div class="project-copy"><div class="project-title-row"><h3>TouchFish 扩展配置器</h3><a class="round-link" href="https://github.com/keru-s/touchfish-extended-configurator" target="_blank" rel="noreferrer" aria-label="查看 TouchFish 扩展配置器仓库"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></a></div><p>通过 Web Serial 直接连接硬件，开放 F13–F24、macOS 快捷键、自定义组合键与旋钮配置。</p><div class="profile-tags"><span class="tag">Web Serial</span><span class="tag">硬件协议</span><span class="tag">GitHub Pages</span></div></div></article>
+      </div>
+      <div class="project-list">
+        <article class="project-row glass-card"><h3>Humanize Tech Writing</h3><p>减少 Coding Agent 写技术文档时的生造词、直译和黑话，同时保留事实与专业术语。</p><a class="round-link" href="https://github.com/keru-s/humanize-tech-writing" target="_blank" rel="noreferrer" aria-label="查看 Humanize Tech Writing 仓库"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></a></article>
+        <article class="project-row glass-card"><h3>Adversarial Review for Agents</h3><p>让独立 Agent 专门挑错，原 Agent 修复后继续复审，支持计划、代码与 diff。</p><a class="round-link" href="https://github.com/keru-s/adversarial-review-for-agents" target="_blank" rel="noreferrer" aria-label="查看 Adversarial Review for Agents 仓库"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></a></article>
+      </div>
+    </section>
+
+    <section class="section container" id="output" aria-labelledby="output-title">
+      <div class="section-heading"><div><p class="section-kicker">Writing & speaking</p><h2 id="output-title">公开输出</h2></div><p>把做过的事情讲清楚，把有用的经验留下来。</p></div>
+      <div class="output-grid">
+        <article class="talk-card glass-card"><img class="talk-image" src="/public/images/footprints/yunqi-2025-0.webp" alt="2025 云栖大会现场照片"><div class="talk-copy"><p class="talk-meta">2025 · 云栖大会分享嘉宾</p><h3>《穿越代码迷宫，交付快人一步》</h3><p>介绍复杂项目中如何使用 Qoder 建立心智地图，提升需求交付效率。</p></div></article>
+        <div class="notes-panel glass-card"><h3>最新技术文章</h3>
+          <a class="note-link" href="https://keru-s.github.io/articles/agent-ui-architecture"><time>2026.11.29</time><h4>Agent 能做，不代表该交给 Agent：聊聊 Agent UI 的职责边界</h4><p>梳理模型决策、业务执行与前端渲染各自的边界。</p></a>
+          <a class="note-link" href="https://keru-s.github.io/articles/agent-engineering-experience"><time>2026.11.29</time><h4>Agent 工程实践：Skill、MCP 与 CLI 怎么分工</h4><p>通过工具筛选与职责划分，节省上下文、提升稳定性。</p></a>
+          <a class="note-link" href="https://keru-s.github.io/articles/a2a-context-design"><time>2026.11.29</time><h4>Agent 之间传递上下文，不要每轮都传完整聊天记录</h4><p>从超长事件排查说起，梳理多轮协作的上下文设计。</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="career" aria-labelledby="career-title"><div class="career-card glass-card"><div><p class="section-kicker">Experience</p><h2 id="career-title">职业履历</h2><p>拥有 7 年开发经验，先后在顺丰工作 2 年、在阿里工作 5 年。现专注于大模型工程化落地与行业解决方案研发。</p></div><ol class="career-list"><li>阿里国际电商核心链路 5 年，覆盖商品、评价、问答与店铺等关键业务，连续 4 年获评优秀绩效。</li><li>受邀在 2025 云栖大会、AiDD 研发数字峰会及阿里集团内部直播分享 AI Coding 实践。</li><li>具备从模型选型、Prompt、SFT 微调到推理优化、多模态接入和自动化评测的完整实践。</li></ol></div></section>
+  </main>
+  <footer class="site-footer container"><div><h2>保持好奇，持续交付。</h2><p>宋科儒 · AI 研发工程师</p></div><a href="#content">回到顶部 ↑</a></footer>
+  <nav class="prototype-dock glass" aria-label="原型切换"><a class="overview-link" href="./index.html">总览</a><a href="./clear.html" aria-current="page">A 清透</a><a href="./dark.html">B 深色</a><a href="./aurora.html">C 极光</a></nav>
+</body>
+</html>
