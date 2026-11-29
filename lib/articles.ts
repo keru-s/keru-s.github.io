@@ -51,9 +51,9 @@ export async function getAllArticles(): Promise<ArticleMeta[]> {
 }
 
 const featuredSlugs = [
+  "agent-ui-architecture",
   "vllm-prefix-cache-slowdown",
-  "agent-engineering-experience",
-  "skill-engineering-experience"
+  "agent-guardrails-boundaries"
 ];
 
 export async function getFeaturedArticles(): Promise<ArticleMeta[]> {

@@ -5,7 +5,7 @@ import { getAllArticles, formatArticleDate } from "@/lib/articles";
 
 export const metadata = {
   title: "技术思考 | 宋科儒",
-  description: "宋科儒 的 Prompt、SFT、Agent、Skill 与 CLI 工程思考。"
+  description: "宋科儒关于 Agent、A2UI、A2A、Prompt、SFT 与推理优化的工程思考。"
 };
 
 export default async function ArticlesPage() {
@@ -14,7 +14,7 @@ export default async function ArticlesPage() {
   return (
     <main className="articles-shell">
       <section className="articles-intro">
-        <div><h1>技术思考</h1><p>这里集中放置 Prompt、SFT、Agent、Skill 与 CLI 相关的工程经验。</p></div>
+        <div><h1>技术思考</h1><p>记录我在 Agent、A2UI、A2A、Prompt、SFT 和推理优化方面的实践经验。</p></div>
         <Link href="/" className="soft-button"><ArrowLeft size={16} /> 返回首页</Link>
       </section>
       <div className="articles-list">
