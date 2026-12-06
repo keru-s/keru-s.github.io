@@ -3,132 +3,150 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FootprintCarousel } from "@/components/footprint-carousel";
 import { formatArticleDate, getFeaturedArticles } from "@/lib/articles";
-import { projectSummaries } from "@/lib/home-content";
+import { experience, focusAreas, keyFacts, projectSummaries } from "@/lib/home-content";
 import { footprints, profile, projects } from "@/lib/site-content";
 
-const homeProjectIndexes = [0, 1, 2, 4];
-const videoPosters = [
-  "/images/projects/todo-block-poster.jpg",
-  "/images/projects/touchfish-poster.jpg"
-];
+const posters: Record<string, string> = {
+  "/videos/todo-block-intro.mp4": "/images/projects/todo-block-poster.jpg",
+  "/videos/touchfish-promo.mp4": "/images/projects/touchfish-poster.jpg"
+};
 
 export default async function HomePage() {
   const articles = await getFeaturedArticles();
-  const homeProjects = homeProjectIndexes.map((index) => ({
-    ...projects[index],
-    summary: projectSummaries[index]
-  }));
+  const works = projects.map((project, index) => ({ ...project, summary: projectSummaries[index] }));
+  const [lead, second, ...rest] = works;
+  const talks = footprints.slice(0, 2);
+  const otherOutput = footprints.slice(2);
 
   return (
-    <div className="liquid-home">
+    <div className="home">
       <a className="skip-link" href="#content">跳至主要内容</a>
       <main id="content" tabIndex={-1}>
-        <section className="hero container">
-          <div className="hero-copy">
-            <p className="eyebrow"><span className="status-dot" />AI 研发工程师 · 7 年研发经验</p>
-            <h1>把复杂问题<br />做成<span>清晰的产品</span></h1>
-            <p className="hero-description">5 年阿里国际电商核心链路经验。主导 0 → 1 商品 Agent，也持续构建 Mac、Web 与 Agent 工具。</p>
-            <dl className="hero-practices" aria-label="核心能力">
-              <div><dt>AI 工程化落地</dt><dd>模型选型、Prompt、SFT、推理优化、多模态接入与自动化评测</dd></div>
-              <div><dt>复杂业务交付</dt><dd>覆盖商品、评价、问答、店铺核心链路，连续 4 年优秀绩效</dd></div>
-              <div><dt>独立产品构建</dt><dd>SwiftUI、Web Serial、Agent Skills 与 NAS 自动化编排</dd></div>
-            </dl>
-          </div>
-          <aside className="hero-profile profile-card glass-card" aria-label="个人简介">
-            <div className="profile-top">
-              <div className="avatar-wrap"><Image className="avatar" src="/images/profile-songkeru.webp" alt="宋科儒个人头像" fill priority sizes="88px" /></div>
+        <section className="hero container" aria-labelledby="hero-name">
+          <div className="hero-intro">
+            <div className="identity">
+              <div className="avatar"><Image src="/images/profile-songkeru.webp" alt="宋科儒头像" fill priority sizes="56px" /></div>
+              <div>
+                <h1 id="hero-name">{profile.name}</h1>
+                <p>{profile.role} · 7 年研发经验</p>
+              </div>
             </div>
-            <h2>宋科儒</h2>
-            <p className="profile-role">AI 研发工程师</p>
-            <p className="profile-bio">专注大模型工程化落地与行业解决方案研发，云栖大会、AiDD 研发数字峰会分享嘉宾。</p>
-            <dl className="profile-stats" aria-label="职业数据">
-              <div><dt>7 年</dt><dd>研发经验</dd></div>
-              <div><dt>5 年</dt><dd>阿里国际电商</dd></div>
-              <div><dt>0 → 1</dt><dd>商品 Agent</dd></div>
-              <div><dt>3000+</dt><dd>内部直播同时在线</dd></div>
+            <p className="lede">
+              <span>阿里国际电商 5 年核心链路（商品、评价、问答、店铺）</span>
+              <strong>从 0 到 1 主导商品 Agent 与 LLM 驱动的「问大家」业务</strong>
+              <span>现专注大模型工程化落地</span>
+            </p>
+            <dl className="facts">
+              {keyFacts.map((fact) => <div key={fact.label}><dt>{fact.value}</dt><dd>{fact.label}</dd></div>)}
             </dl>
-            <div className="profile-tags"><span className="tag">LLM 应用</span><span className="tag">Agent</span><span className="tag">研发工具</span></div>
-            <div className="profile-foot"><span className="status-dot" />阿里云开发者公众号作者</div>
-          </aside>
+            <div className="focus">
+              <p className="label">擅长解决</p>
+              <ul>{focusAreas.map((item) => <li key={item.title}><b>{item.title}</b><span>{item.detail}</span></li>)}</ul>
+            </div>
+            <div className="hero-links">
+              <a className="btn btn-primary" href="#work">看作品</a>
+              <a className="btn" href="#talks">演讲与文章</a>
+              <a className="btn btn-quiet" href="https://github.com/keru-s" target="_blank" rel="noreferrer">GitHub<ArrowUpRight /></a>
+            </div>
+          </div>
+
+          <figure className="hero-work">
+            <div className="media">
+              <video src={lead.video} poster={posters[lead.video!]} width={1280} height={720} controls playsInline preload="none" aria-label={`${lead.title}演示视频`} />
+            </div>
+            <figcaption>
+              <p className="label">代表作品 · macOS 原生应用</p>
+              <div className="caption-row">
+                <h2>{lead.title}</h2>
+                <a className="text-link" href={lead.href} target="_blank" rel="noreferrer">源码<ArrowUpRight /></a>
+              </div>
+              <p>{lead.summary}</p>
+              <p className="meta">{lead.highlights.join(" · ")}</p>
+            </figcaption>
+          </figure>
         </section>
 
-        <section className="section section-work container" id="work" aria-labelledby="work-title">
-          <div className="section-heading">
-            <div><p className="section-kicker">Selected work · 4 projects</p><h2 id="work-title">个人项目</h2></div>
-            <p>从真实问题出发，独立完成设计、开发并公开源码。</p>
-          </div>
-          <div className="featured-grid">
-            {homeProjects.slice(0, 2).map((project, index) => (
-              <article className="project-card glass-card" key={project.title}>
-                <div className="project-media">
-                  <video src={project.video} poster={videoPosters[index]} width={1280} height={720} controls playsInline preload="none" aria-label={`${project.title}演示视频`} />
-                </div>
-                <div className="project-copy">
-                  <div className="project-title-row"><h3>{project.title}</h3><a className="round-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`查看${project.title}仓库`}><ArrowUpRight /></a></div>
+        <section className="section container" id="work" aria-labelledby="work-title">
+          <header className="section-head"><p className="label">01</p><h2 id="work-title">个人作品</h2><p>独立完成设计与开发，源码全部公开。</p></header>
+
+          <article className="work-feature">
+            <div className="media">
+              <video src={second.video} poster={posters[second.video!]} width={1280} height={720} controls playsInline preload="none" aria-label={`${second.title}演示视频`} />
+            </div>
+            <div className="work-copy">
+              <p className="label">Web Serial · 硬件工具</p>
+              <h3>{second.title}</h3>
+              <p>{second.description}</p>
+              <p className="meta">{second.highlights.join(" · ")}</p>
+              <a className="text-link" href={second.href} target="_blank" rel="noreferrer">查看源码<ArrowUpRight /></a>
+            </div>
+          </article>
+
+          <ol className="work-list">
+            {rest.map((project) => (
+              <li key={project.title}>
+                <a href={project.href} target="_blank" rel="noreferrer">
+                  <h3>{project.title}<ArrowUpRight /></h3>
                   <p>{project.summary}</p>
-                  <div className="profile-tags">{project.highlights.map((item) => <span className="tag" key={item}>{item}</span>)}</div>
-                </div>
-              </article>
+                  <span className="meta">{project.highlights.join(" · ")}</span>
+                </a>
+              </li>
             ))}
-          </div>
-          <div className="secondary-projects">
-            {homeProjects.slice(2).map((project) => (
-              <article className="secondary-project glass-card" key={project.title}>
-                <div className="project-title-row"><h3>{project.title}</h3><a className="round-link" href={project.href} target="_blank" rel="noreferrer" aria-label={`查看${project.title}仓库`}><ArrowUpRight /></a></div>
-                <p>{project.summary}</p>
-                <div className="profile-tags">{project.highlights.map((item) => <span className="tag" key={item}>{item}</span>)}</div>
-              </article>
-            ))}
-          </div>
+          </ol>
         </section>
 
-        <section className="section container" id="output" aria-labelledby="output-title">
-          <div className="section-heading">
-            <div><p className="section-kicker">Writing & speaking</p><h2 id="output-title">公开输出</h2></div>
-            <p>公开演讲、技术写作与内部分享，保留实践中的决策和排查过程。</p>
-          </div>
-          <div className="talks-grid">
-            {footprints.slice(0, 2).map((item) => (
-              <article className="talk-card glass-card" key={item.title}>
+        <section className="section container" id="experience" aria-labelledby="experience-title">
+          <header className="section-head"><p className="label">02</p><h2 id="experience-title">工作经历</h2><p>{profile.role}，现专注大模型工程化落地与行业解决方案研发。</p></header>
+          <ol className="timeline">
+            {experience.map((item) => (
+              <li key={item.org}>
+                <div className="when"><b>{item.org}</b><span>{item.span}</span></div>
+                {item.points.length ? <ul>{item.points.map((point) => <li key={point}>{point}</li>)}</ul> : null}
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="section container" id="talks" aria-labelledby="talks-title">
+          <header className="section-head"><p className="label">03</p><h2 id="talks-title">演讲与写作</h2><p>把实践中的决策和排查过程讲出来、写下来。</p></header>
+          <div className="talks">
+            {talks.map((item) => (
+              <article className="talk" key={item.title}>
                 <FootprintCarousel images={item.images} imageAlt={item.imageAlt} />
-                <div className="talk-copy">
-                  <p className="talk-meta">{item.date} · {item.stage} · {item.title}</p>
-                  <h3>{item.theme}</h3>
-                  <p>{item.description}</p>
-                  {item.actions?.length ? <div className="talk-links">{item.actions.map((action) => <Link key={action.label} href={action.href} target="_blank" rel="noreferrer">{action.label}<ArrowUpRight /></Link>)}</div> : null}
-                </div>
+                <p className="label">{item.stage} · {item.title}</p>
+                <h3>{item.theme}</h3>
+                <p>{item.description}</p>
+                {item.actions?.length ? <div className="talk-links">{item.actions.map((action) => <a key={action.label} className="text-link" href={action.href} target="_blank" rel="noreferrer">{action.label}<ArrowUpRight /></a>)}</div> : null}
               </article>
             ))}
           </div>
-          <div className="output-detail-grid">
-            <div className="notes-panel glass-card">
-              <div className="notes-heading"><h3>技术文章</h3><Link href="/articles">全部文章<ArrowUpRight /></Link></div>
-              {articles.map((article) => (
-                <Link className="note-link-compact" href={`/articles/${article.slug}`} key={article.slug}>
-                  <time>{formatArticleDate(article.publishedAt)}</time><h4>{article.title}</h4><ArrowUpRight />
-                </Link>
-              ))}
-            </div>
-            <aside className="more-output glass-card" aria-labelledby="more-output-title">
-              <p className="section-kicker">More output</p><h3 id="more-output-title">更多公开输出</h3>
-              {footprints.slice(2).map((item) => (
-                <article key={item.title}>
-                  <span>{item.title} · {item.date}</span><h4>{item.theme}</h4><p>{item.description}</p>
-                  {item.actions?.map((action) => <Link key={action.label} href={action.href} target="_blank" rel="noreferrer">{action.label}<ArrowUpRight /></Link>)}
-                </article>
-              ))}
-            </aside>
-          </div>
-        </section>
 
-        <section className="section container" id="career" aria-labelledby="career-title">
-          <div className="career-card glass-card">
-            <div><p className="section-kicker">Experience</p><h2 id="career-title">职业履历</h2><p>{profile.summary}</p></div>
-            <ol className="career-list">{profile.career.map((item) => <li key={item}>{item}</li>)}</ol>
+          <div className="writing">
+            <div>
+              <div className="writing-head"><h3>技术文章</h3><Link className="text-link" href="/articles">全部文章<ArrowUpRight /></Link></div>
+              <ul className="rows">
+                {articles.map((article) => (
+                  <li key={article.slug}><Link href={`/articles/${article.slug}`}><time>{formatArticleDate(article.publishedAt)}</time><span>{article.title}</span><ArrowUpRight /></Link></li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <div className="writing-head"><h3>更多公开输出</h3></div>
+              <ul className="rows">
+                {otherOutput.map((item) => (
+                  <li key={item.title}>
+                    <a href={item.actions?.[0]?.href} target="_blank" rel="noreferrer"><time>{item.date}</time><span>{item.theme}<small>{item.title} · {item.description}</small></span><ArrowUpRight /></a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
       </main>
-      <footer className="site-footer container"><div><h2>保持好奇，持续交付。</h2><p>宋科儒 · 4 个开源项目 · AI 研发工程师</p></div><a href="#content">回到顶部 ↑</a></footer>
+      <footer className="site-footer container">
+        <p>宋科儒 · {profile.role}</p>
+        <div><a href="https://github.com/keru-s" target="_blank" rel="noreferrer">GitHub</a><a href="#content">回到顶部 ↑</a></div>
+      </footer>
     </div>
   );
 }

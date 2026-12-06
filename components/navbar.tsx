@@ -5,9 +5,10 @@ import { useEffect, useState } from "react";
 import { Github, Menu, X } from "lucide-react";
 
 const navLinks = [
-  { href: "/#work", label: "代表项目" },
-  { href: "/#output", label: "公开输出" },
-  { href: "/#career", label: "职业履历" }
+  { href: "/#work", label: "作品" },
+  { href: "/#experience", label: "经历" },
+  { href: "/#talks", label: "演讲" },
+  { href: "/articles", label: "文章" }
 ];
 
 export function Navbar() {
@@ -30,9 +31,9 @@ export function Navbar() {
 
   return (
     <>
-      <header className="site-header glass">
+      <header className="site-header">
         <nav className="site-nav" aria-label="主导航">
-          <Link href="/" className="brand" onClick={() => setOpen(false)}><span className="brand-mark">K</span>宋科儒</Link>
+          <Link href="/" className="brand" onClick={() => setOpen(false)}>宋科儒<span className="brand-role">AI 研发工程师</span></Link>
           <div className="nav-links">
             {navLinks.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
           </div>
@@ -44,7 +45,7 @@ export function Navbar() {
           </div>
         </nav>
       </header>
-      {open ? <div className="mobile-menu glass" id="mobile-menu"><nav aria-label="移动端导航">{navLinks.map((link) => <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}<span>↗</span></Link>)}<a href="https://github.com/keru-s" target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>GitHub<Github size={18} /></a></nav></div> : null}
+      {open ? <div className="mobile-menu" id="mobile-menu"><nav aria-label="移动端导航">{navLinks.map((link) => <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}<span>↗</span></Link>)}<a href="https://github.com/keru-s" target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>GitHub<Github size={18} /></a></nav></div> : null}
     </>
   );
 }
