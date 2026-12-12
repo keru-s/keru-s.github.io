@@ -80,6 +80,27 @@ page size is >= mamba page size.
 
 我们在短描述提示词中补充了三条既有规则的判定示例，将公共前缀扩充至 848 token。这一改动使短描述的公共前缀从原本每条现算 724 token 降为仅现算 48 token，表面上提示词变长了，实际计算量反而大幅下降。同时我们为提示词长度增加了边界单测，防止后续精简文案时意外跌回 800 以下。
 
+下图并列展示三类公共前缀的命中结果。只有完整缓存块可以复用；缩小块大小后，短描述还需要补齐提示词才能命中。
+
+```mermaid
+flowchart TD
+  accTitle: 1568 token 与 800 token 缓存块的命中对比
+  accDescr: 1568 token 块只能让标题复用一块；改为 800 token 后标题复用三块，详细描述复用一块，短描述补至 848 token 后也可复用一块。
+  subgraph before["修复前：每块 1568 token"]
+    direction LR
+    title1["标题：2618 token"] --> hit1["命中 1 块：1568 token"]
+    short1["短描述：724 token"] --> miss1["不足一块：全量现算"]
+    detail1["详细描述：862 token"] --> miss2["不足一块：全量现算"]
+  end
+  subgraph after["修复后：每块 800 token"]
+    direction LR
+    title2["标题：2618 token"] --> hit2["命中 3 块：2400 token"]
+    short2["短描述：724 → 848 token"] --> hit3["命中 1 块：800 token，现算 48 token"]
+    detail2["详细描述：862 token"] --> hit4["命中 1 块：800 token"]
+  end
+  before ~~~ after
+```
+
 ### 性能与质量同步回归
 
 性能对照使用同一份 shard 数据，将日志统计口径与 ODPS 每小时实际落表行数交叉核对：

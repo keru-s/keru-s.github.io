@@ -5,6 +5,7 @@ import matter from "gray-matter";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { notFound } from "next/navigation";
+import { ArticlePre } from "@/components/article-pre";
 
 export type ArticleMeta = {
   slug: string;
@@ -74,6 +75,7 @@ export async function getArticleBySlug(slug: string): Promise<ArticleDetail> {
     const { content, data } = matter(raw);
     const { content: compiledContent } = await compileMDX<ArticleFrontmatter>({
       source: content,
+      components: { pre: ArticlePre },
       options: {
         parseFrontmatter: false,
         mdxOptions: {

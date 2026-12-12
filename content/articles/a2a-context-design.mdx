@@ -37,6 +37,28 @@ A2A 协议中两个核心标识各司其职：
 
 同一会话下可以包含多个前后衔接的独立任务。例如，先请专业 Agent「推荐商品类目」，下一轮用户回复「选第一个，继续查属性」。这两轮交互共用同一个 `contextId` 以保持类目候选上下文，但属于两次独立的任务执行。查询已有任务状态时传入原 `taskId`；发起新目标时则不应沿用旧 `taskId`。划分清楚后，多轮续聊无需每轮重传历史，发起新任务也无需另建会话。
 
+```mermaid
+sequenceDiagram
+  accTitle: 同一会话中的任务执行与状态查询
+  accDescr: 首轮附带交接说明，续聊通过 contextId 恢复状态并发起独立任务，查询原 taskId 只返回既有任务进度或结果。
+  participant Hub as 中枢 Agent
+  participant Expert as 专业 Agent
+  participant Store as 服务端会话状态
+  Hub->>Expert: 首轮目标与简短交接说明
+  Expert->>Expert: 校验当前身份、权限与业务对象
+  Expert->>Store: 保存会话状态与类目候选
+  Expert-->>Hub: 返回候选、contextId 与 taskId
+  Hub->>Expert: 原 taskId 查询进度或结果
+  Expert-->>Hub: 返回既有任务状态或终态结果
+  Hub->>Expert: 同一 contextId，选第一个并继续查属性
+  Expert->>Expert: 重新校验当前权限与业务对象
+  Expert->>Store: 按 contextId 恢复候选与顺序
+  Store-->>Expert: 返回已持久化的会话状态
+  Expert->>Expert: 发起独立任务并查询属性
+  Expert->>Store: 提交本轮会话状态
+  Expert-->>Hub: 返回本轮结果与新 taskId
+```
+
 ## 二、精简每轮请求与首轮交接设计
 
 ### 续聊请求只传递最小增量信息

@@ -62,6 +62,30 @@ tags:
 
 明确问题后，我们收缩了程序模块的职责范围：代码只负责处理字段定义清晰的结构化数据，自由文本的语义理解交回给模型对照完整原文判断，不再拿正则抽取结果作为全局硬拦截依据。
 
+```mermaid
+flowchart TD
+  accTitle: 金额护栏收缩职责前后的处理链路
+  accDescr: 调整前共享解析结果同时约束生成与校验，调整后结构化字段由工具格式化，自由文本由模型依据原文、工具回执和用户确认处理。
+  subgraph before["调整前：自由文本也进入统一解析"]
+    direction TD
+    input["结构化字段与商品文本"] --> parse["共享金额模块：正则与邻近关键词"]
+    parse --> generate["模型生成金额占位引用"]
+    parse --> validate["统一校验：沿用同一解析结果"]
+    generate --> replace["程序替换真实文案"]
+    replace --> validate
+    validate --> block["未通过则拦截或删去段落"]
+  end
+  subgraph after["调整后：按信息性质划分职责"]
+    direction TD
+    fields["结构化售价、特价与有效期"] --> tool["工具格式化：保留币种与来源"]
+    original["完整原文、工具回执与用户确认"] --> model["模型翻译与标题优化"]
+    tool --> model
+    model --> facts["保留事实，缺失信息标为待核实"]
+    facts --> rules["依据具体规则判断合规风险"]
+  end
+  before ~~~ after
+```
+
 | 业务环节 | 调整后的分工方式 |
 | --- | --- |
 | 结构化售价、特价与有效期 | 由工具直接格式化输出，保留明确币种和字段来源，不擅自换算汇率 |
