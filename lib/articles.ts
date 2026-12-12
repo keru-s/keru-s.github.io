@@ -5,6 +5,7 @@ import matter from "gray-matter";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { notFound } from "next/navigation";
+import { ArticlePre } from "@/components/article-pre";
 
 export type ArticleMeta = {
   slug: string;
@@ -50,20 +51,36 @@ export async function getAllArticles(): Promise<ArticleMeta[]> {
   );
 }
 
-const featuredSlugs = [
-  "agent-ui-architecture",
-  "agent-engineering-experience",
-  "a2a-context-design",
-  "agent-guardrails-boundaries",
-  "agent-image-source-verification",
-  "vllm-prefix-cache-slowdown"
-];
+const readingList = {
+  "agent-ui-architecture": {
+    label: "Agent UI 中，模型、后端和前端如何分工？",
+    intro: "从模型直接写界面到 A2UI，看看哪些决定应该交给代码。"
+  },
+  "agent-engineering-experience": {
+    label: "Skill、MCP 和 CLI 各自该做什么？",
+    intro: "按需加载知识、精简工具列表，减少每轮对话的上下文开销。"
+  },
+  "a2a-context-design": {
+    label: "Agent 之间如何传递会话和任务状态？",
+    intro: "从一次 A2A 消息过长的排查说起，区分聊天记录与任务历史。"
+  },
+  "agent-guardrails-boundaries": {
+    label: "全局硬校验为什么会引入新错误？",
+    intro: "复盘金额与币种校验如何误拦正常结果，以及怎样缩小校验范围。"
+  },
+  "agent-image-source-verification": {
+    label: "如何验证 Agent 给出的图片链接？",
+    intro: "沿着附件上传、地址传递和图片编辑的流程，追查链接的真实来源。"
+  }
+};
 
-export async function getFeaturedArticles(): Promise<ArticleMeta[]> {
-  const articles = await getAllArticles();
-  return featuredSlugs
-    .map((slug) => articles.find((article) => article.slug === slug))
-    .filter((article): article is ArticleMeta => Boolean(article));
+export async function getFeaturedArticles() {
+  const articles = new Map((await getAllArticles()).map((article) => [article.slug, article]));
+  const links = Object.entries(readingList).flatMap(([slug, { label, intro }]) => {
+    const article = articles.get(slug);
+    return article ? [{ slug, label, intro, title: article.title }] : [];
+  });
+  return { featured: articles.get("vllm-prefix-cache-slowdown"), links };
 }
 
 export async function getArticleBySlug(slug: string): Promise<ArticleDetail> {
@@ -73,7 +90,10 @@ export async function getArticleBySlug(slug: string): Promise<ArticleDetail> {
     const raw = await fs.readFile(filePath, "utf8");
     const { content, data } = matter(raw);
     const { content: compiledContent } = await compileMDX<ArticleFrontmatter>({
-      source: content,
+      source: content.replace(/^\s*# +([^\r\n]+)\r?\n/, (heading, title) =>
+        title.trim() === data.title ? "" : heading
+      ),
+      components: { pre: ArticlePre },
       options: {
         parseFrontmatter: false,
         mdxOptions: {

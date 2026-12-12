@@ -1,50 +1,20 @@
-"use client";
-
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import { Github, Menu, X } from "lucide-react";
-
-const navLinks = [
-  { href: "/#work", label: "代表项目" },
-  { href: "/#output", label: "公开输出" },
-  { href: "/#career", label: "职业履历" }
-];
+import { Github } from "lucide-react";
+import { profile } from "@/lib/site-content";
 
 export function Navbar() {
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
-  useEffect(() => {
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
-  }, []);
-
   return (
-    <>
-      <header className="site-header glass">
-        <nav className="site-nav" aria-label="主导航">
-          <Link href="/" className="brand" onClick={() => setOpen(false)}><span className="brand-mark">K</span>宋科儒</Link>
-          <div className="nav-links">
-            {navLinks.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
-          </div>
-          <div className="nav-actions">
-            <a className="github-link" href="https://github.com/keru-s" target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a>
-            <button type="button" className="menu-button" onClick={() => setOpen((value) => !value)} aria-label={open ? "关闭菜单" : "打开菜单"} aria-expanded={open} aria-controls="mobile-menu">
-              {open ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
-        </nav>
-      </header>
-      {open ? <div className="mobile-menu glass" id="mobile-menu"><nav aria-label="移动端导航">{navLinks.map((link) => <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}<span>↗</span></Link>)}<a href="https://github.com/keru-s" target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>GitHub<Github size={18} /></a></nav></div> : null}
-    </>
+    <header className="site-header" id="top">
+      <a href="#content" className="skip-link">跳至主要内容</a>
+      <nav className="site-nav" aria-label="主导航">
+        <a href="/" className="brand">{profile.name}<span>{profile.role}</span></a>
+        <a href="/#talks">演讲</a>
+        <a href="/articles/">文章</a>
+        <a href="/#work">作品</a>
+        <a href="/#experience">关于我</a>
+        <a className="github-link" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+          <Github size={18} />
+        </a>
+      </nav>
+    </header>
   );
 }
