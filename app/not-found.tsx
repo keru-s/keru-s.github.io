@@ -1,14 +1,20 @@
-import Link from "next/link";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { Navbar } from "@/components/navbar";
 
 export default function NotFound() {
   return (
-    <main className="not-found">
-      <div className="not-found__panel glass-card">
-        <p>404</p>
-        <h1>这篇内容还没准备好</h1>
-        <p>你访问的页面暂时不存在，先回到首页或文章列表继续浏览。</p>
-        <div><Link href="/" className="soft-button">回到首页</Link><Link href="/articles" className="soft-button">查看文章</Link></div>
-      </div>
-    </main>
+    <>
+      <Navbar />
+      <main className="not-found" id="content">
+        <div>
+          <p>404</p>
+          <h1>没找到这个页面</h1>
+          <nav aria-label="继续浏览">
+            <a href="/" className="back-link"><ArrowLeft size={16} /> 回到首页</a>
+            <a href="/articles/" className="back-link">工程文章 <ArrowUpRight size={16} /></a>
+          </nav>
+        </div>
+      </main>
+    </>
   );
 }

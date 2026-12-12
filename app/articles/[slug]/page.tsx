@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUp } from "lucide-react";
 import { formatArticleDate, getAllArticles, getArticleBySlug } from "@/lib/articles";
 
 export const dynamicParams = false;
@@ -20,17 +19,23 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
   const article = await getArticleBySlug(slug);
 
   return (
-    <main className="article-shell">
-      <article className="article-panel glass-card">
-        <Link href="/articles" className="soft-button"><ArrowLeft size={16} /> 返回文章列表</Link>
+    <main className="article-shell" id="content">
+      <a href="/articles/" className="back-link"><ArrowLeft size={16} /> 全部文章</a>
+      <article>
         <header className="article-header">
-          <div className="article-header__tags">{article.tags.map((tag) => <span className="soft-tag" key={tag}>{tag}</span>)}</div>
           <h1>{article.title}</h1>
+          <div className="article-meta">
+            <time dateTime={article.publishedAt}>{formatArticleDate(article.publishedAt)}</time>
+            <span>{article.tags.join(" · ")}</span>
+          </div>
           <p>{article.summary}</p>
-          <time>{formatArticleDate(article.publishedAt)}</time>
         </header>
-        <div className="article-content mt-10">{article.content}</div>
+        <div className="article-content">{article.content}</div>
       </article>
+      <footer className="article-end">
+        <a href="/articles/" className="back-link"><ArrowLeft size={16} /> 全部文章</a>
+        <a href="#top" className="back-link">回到顶部 <ArrowUp size={16} /></a>
+      </footer>
     </main>
   );
 }
