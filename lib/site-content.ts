@@ -63,7 +63,7 @@ export const demos = [
     live: "https://keru-s.github.io/touchfish-extended-configurator/",
     video: "/videos/touchfish-promo.mp4",
     poster: "/images/projects/touchfish-poster.jpg",
-    duration: "00:30"
+    duration: "00:29"
   }
 ];
 
