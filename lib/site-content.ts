@@ -53,7 +53,7 @@ export const demos = [
     source: "https://github.com/keru-s/todo-block",
     video: "/videos/todo-block-intro.mp4",
     poster: "/images/projects/todo-block-poster.jpg",
-    duration: "01:28"
+    duration: "01:17"
   },
   {
     id: "touchfish",
