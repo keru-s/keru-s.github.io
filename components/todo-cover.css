@@ -1,0 +1,69 @@
+.todo-cover {
+  display: block;
+  container-type: inline-size;
+  height: 100%;
+  background: linear-gradient(145deg, #f5ffff, #abeefb 55%, #189fe5);
+  color: #102d45;
+  user-select: none;
+}
+.todo-water {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(140deg, transparent 10%, black 85%);
+}
+.todo-brand {
+  position: absolute;
+  top: 22%;
+  left: 6%;
+  font: 700 6.2cqw/1.15 var(--font-sans);
+  letter-spacing: -.055em;
+}
+.todo-brand img { width: 10cqw; margin: 0 0 1.5cqw -.6cqw }
+.todo-stack {
+  position: absolute;
+  top: 11%;
+  left: 45%;
+  width: 41%;
+  perspective: 100cqw;
+}
+.todo-task {
+  display: flex;
+  gap: 1.6cqw;
+  align-items: center;
+  height: 10cqw;
+  padding-left: 3cqw;
+  border-radius: 2.6cqw;
+  background: linear-gradient(165deg, #fffffffa, #e6faffde);
+  box-shadow: inset 0 0 0 .25cqw white, inset 0 -.6cqw 1cqw #99cce855,
+    0 .55cqw #b1e4f8, 0 2cqw 3.2cqw -.6cqw #075a984d;
+  font: 500 2.7cqw/1 var(--font-sans);
+  transform: translate(5cqw, .8cqw) rotateY(-10deg);
+  transition: transform .4s ease, scale .2s ease;
+}
+.todo-task:first-child { font-weight: 650; transform: rotateY(-10deg) }
+.todo-task:nth-child(3) { transform: translate(9cqw, 1.6cqw) rotateY(-10deg) }
+.todo-task:last-child { transform: translate(5cqw, 2.4cqw) rotateY(-10deg) }
+.todo-task svg {
+  width: 3.4cqw;
+  height: 3.4cqw;
+  color: transparent;
+  border: .28cqw solid #6591ab;
+  border-radius: .85cqw;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.todo-task:nth-child(2) svg,
+.demo-poster:is(:hover,:focus-visible) .todo-task:nth-child(3) svg {
+  background: #067bb9;
+  border-color: #067bb9;
+  color: white;
+}
+.demo-poster:is(:hover,:focus-visible) .todo-task {
+  transform: translate(7cqw, var(--offset, 0));
+}
+.demo-poster:is(:hover,:focus-visible) .todo-task:first-child { transform: translateY(-1.5cqw) }
+.todo-task:nth-child(3) { --offset: 1.5cqw }
+.todo-task:last-child { --offset: 3cqw }
+.todo-task:hover { position: relative; z-index: 1; scale: 1.045 }

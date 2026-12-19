@@ -1,6 +1,7 @@
 import { ArrowUp, ArrowUpRight, CirclePlay, Play } from "lucide-react";
 import type { ReactNode } from "react";
 import { ConferenceGallery, DemoVideo, PublicationImage } from "@/components/home-media";
+import { TodoCover } from "@/components/todo-cover";
 import { TouchFishCover } from "@/components/touchfish-cover";
 import { getFeaturedArticles } from "@/lib/articles";
 import { conferencePhoto } from "@/lib/photography";
@@ -126,7 +127,7 @@ function Projects() {
       <div className="project-demos">
         {demos.map((demo) => (
           <figure key={demo.title}>
-            <DemoVideo {...demo}>{demo.id === "touchfish" && <TouchFishCover />}</DemoVideo>
+            <DemoVideo {...demo}>{demo.id === "touchfish" ? <TouchFishCover /> : <TodoCover />}</DemoVideo>
             <figcaption>
               <div>
                 <h3>{demo.title}</h3>
