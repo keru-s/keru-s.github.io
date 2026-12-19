@@ -32,7 +32,7 @@
   background:linear-gradient(140deg,#fffef7,#eeeae1);color:#202939;
   box-shadow:0 .3cqw .4cqw #0507134d,0 2cqw 3cqw #05071370;
 }
-.print {width:47%;left:3%;top:13%;rotate:-11deg;padding:1.55%;border-radius:.35cqw}
+.print {width:47%;left:3%;top:9%;rotate:-10deg;padding:1.55%;border-radius:.35cqw}
 .print img {width:100%;aspect-ratio:1.32;object-fit:cover;object-position:left}
 .print span {gap:1.3cqw;padding:2cqw .7cqw .7cqw;font:600 2.45cqw var(--font-mono);color:#202939}
 .print svg {width:3.6cqw;height:3.6cqw;border-radius:50%;color:white;background:#202939;padding:.9cqw}
@@ -50,7 +50,13 @@
 .paper > span {height:6.6cqw;gap:1.6cqw;font-size:2.5cqw;border-bottom:1px solid #96b6ca66}
 .paper svg {width:3cqw;height:3cqw;color:transparent;border:.23cqw solid #7994b0;border-radius:.65cqw;transition:color .25s,background .25s}
 .paper > span:first-of-type svg,.notebook:is(:hover,:focus-within) .paper > span:nth-of-type(2) svg {color:white;background:#1873b4;border-color:#1873b4}
-.keyboard {width:51%;top:51%;left:30%;rotate:-8deg}
+.movie-pass {width:50%;left:1%;top:68%;rotate:4deg}
+.movie-pass .cinema {background:none;aspect-ratio:2.2;height:auto}
+.movie-pass .ticket {width:100%;height:100%;rotate:0deg;margin:0}
+.movie-pass .ticket-face strong {font-size:12cqw}
+.movie-pass .ticket-face small {font-size:3.5cqw}
+.movie-pass .orbit {right:3%;top:12%}
+.keyboard {width:47%;top:54%;left:50%;rotate:-8deg}
 .keyboard .keypad-cover {aspect-ratio:1.5;background:transparent}
 .keyboard .keypad-case {font-size:.95cqw;translate:0;margin:0;transform:perspective(180cqw) rotateX(14deg)}
 .portfolio-section > header::after {content:"";height:1px;background:var(--rule);flex:1;order:1}
@@ -77,4 +83,16 @@
 @media(max-width:480px) {
   .conference-gallery figcaption {flex-wrap:wrap;gap:0}
   .photo-pager {margin-left:auto}
+}
+
+.project-demos {row-gap:clamp(32px,4vw,60px)}
+.project-demos .demo-poster {border-radius:12px;box-shadow:0 10px 26px #08091955}
+.project-demos .todo-block {grid-column:1/-1;display:grid;gap:var(--gutter);align-items:center}
+.project-demos .todo-block figcaption > div:first-child {margin-top:0}
+@media(min-width:801px) {
+  .project-demos .todo-block {grid-template-columns:1.4fr 1fr}
+  .project-demos .todo-block h3 {font-size:clamp(1.4rem,2vw,1.8rem)}
+}
+@media(max-width:800px) {
+  .project-demos .todo-block {gap:1rem}
 }

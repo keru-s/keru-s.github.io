@@ -64,6 +64,15 @@ export const demos = [
     video: "/videos/touchfish-promo.mp4",
     poster: "/images/projects/touchfish-poster.jpg",
     duration: "00:29"
+  },
+  {
+    id: "mediary",
+    title: "片到家",
+    description: "在 QQ 里发个片名，QQ Mediary Stack 会自动搜片、转存到夸克网盘，再把播放链接整理进 NAS 片库。追剧时，新集也能自动补上。",
+    source: "https://github.com/keru-s/qq-mediary-stack",
+    video: "/videos/pian-dao-jia.mp4",
+    poster: "/images/projects/pian-dao-jia.jpg",
+    duration: "01:00"
   }
 ];
 
@@ -77,11 +86,6 @@ export const tools = [
     title: "Adversarial Review for Agents",
     description: "让独立的 Agent 审查计划或代码，把问题交给原 Agent 修复后再复审。支持 Codex、Kimi Code 等工具。",
     href: "https://github.com/keru-s/adversarial-review-for-agents"
-  },
-  {
-    title: "QQ Mediary Stack",
-    description: "在 QQ 里发一个片名，自动搜索资源、转存网盘、生成 STRM 文件并在 NAS 上整理媒体信息，也能自动追更剧集。",
-    href: "https://github.com/keru-s/qq-mediary-stack"
   }
 ];
 

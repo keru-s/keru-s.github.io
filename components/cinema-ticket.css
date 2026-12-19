@@ -1,0 +1,36 @@
+.cinema {
+  display:grid;place-items:center;height:100%;container-type:inline-size;
+  background:radial-gradient(ellipse at top left,#464344,#222224 76%);
+}
+.ticket {
+  display:flex;width:84%;height:68%;margin-top:-4%;
+  color:#242321;rotate:-5deg;
+  filter:drop-shadow(0 2cqw 2cqw #0007);
+  transition:rotate .35s,translate .35s;
+}
+.ticket-face,.ticket-stub {
+  background:linear-gradient(130deg,#fffdf6,#eeeae1);
+  border-radius:1.2cqw;
+}
+.ticket-face {
+  position:relative;width:86%;padding:3cqw 4cqw;
+  display:flex;flex-direction:column;justify-content:center;
+  mask:radial-gradient(circle at right top,transparent 2cqw,#000 2.1cqw) top/100% 51% no-repeat,
+       radial-gradient(circle at right bottom,transparent 2cqw,#000 2.1cqw) bottom/100% 51% no-repeat;
+}
+.ticket-face>span {display:flex;gap:.8cqw;align-items:center;font:italic 2.8cqw Georgia,serif}
+.ticket-face>span svg {width:3cqw;height:3cqw;color:#f45126}
+.ticket-face strong {font-size:9.2cqw;line-height:1.3;letter-spacing:-.06em;margin:3cqw 0 1cqw}
+.ticket-face small {font-size:2.5cqw}
+.orbit {position:absolute;width:49%;right:1%;top:10%;transition:rotate .6s ease}
+.ticket-stub {
+  width:14%;display:flex;align-items:center;flex-direction:column;
+  gap:2cqw;padding:4cqw 0;font:1.6cqw var(--font-mono);
+  border-left:1px dashed #aaa69d;transform-origin:left bottom;transition:rotate .35s,translate .35s;
+  mask:radial-gradient(circle at left top,transparent 2cqw,#000 2.1cqw) top/100% 51% no-repeat,
+       radial-gradient(circle at left bottom,transparent 2cqw,#000 2.1cqw) bottom/100% 51% no-repeat;
+}
+.ticket-stub i {width:60%;flex:1;background:repeating-linear-gradient(#212121 0 .35cqw,transparent .35cqw .62cqw,#212121 .62cqw 1.5cqw,transparent 1.5cqw 2cqw,#212121 2cqw 2.15cqw,transparent 2.15cqw 2.6cqw)}
+.demo-poster:is(:hover,:focus-visible) .ticket {rotate:0deg;translate:0 -1cqw}
+.demo-poster:is(:hover,:focus-visible) .ticket-stub {rotate:7deg;translate:1cqw 1cqw}
+.demo-poster:is(:hover,:focus-visible) .orbit {rotate:32deg}

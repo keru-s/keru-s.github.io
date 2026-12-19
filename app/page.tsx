@@ -2,6 +2,7 @@ import { ArticleReader } from "@/components/article-reader";
 import { ArrowUp, ArrowUpRight, Check, CirclePlay, Play } from "lucide-react";
 import type { ReactNode } from "react";
 import { ConferenceGallery, DemoVideo, PublicationImage } from "@/components/home-media";
+import { CinemaTicket } from "@/components/cinema-ticket";
 import { TodoCover } from "@/components/todo-cover";
 import { TouchFishCover } from "@/components/touchfish-cover";
 import { getFeaturedArticles } from "@/lib/articles";
@@ -39,7 +40,7 @@ function Introduction() {
             </div>
             <p>在阿里国际电商做了 5 年研发，主导了商品 Agent 和 AI 问答产品「问大家」</p>
             <p>受邀在 2025 云栖大会分享 AI 编程实践</p>
-            <p>我的两个作品都和键盘有关。Todo&nbsp;Block 让人只用键盘就能拆分待办，TouchFish 配置器让复杂的快捷键也能一键触发</p>
+            <p>我也给自己做工具。用 Todo&nbsp;Block 拆任务，用 TouchFish 配快捷键，想看电影时，给「片到家」发条 QQ 消息</p>
             <div className="studio-links">
               <a href={talk.replay} target="_blank" rel="noreferrer"><Play fill="currentColor" size={15} />看 AiDD 现场演讲</a>
               <a href="/articles/">工程文章 <ArrowUpRight size={16} /></a>
@@ -59,6 +60,9 @@ function Introduction() {
                   ))}
                 </span>
               </DemoVideo>
+            </div>
+            <div className="movie-pass">
+              <DemoVideo {...demos[2]}><CinemaTicket /></DemoVideo>
             </div>
             <div className="keyboard">
               <DemoVideo {...demos[1]}><TouchFishCover /></DemoVideo>
@@ -124,8 +128,12 @@ function Projects() {
       </header>
       <div className="project-demos">
         {demos.map((demo) => (
-          <figure key={demo.title}>
-            <DemoVideo {...demo}>{demo.id === "touchfish" ? <TouchFishCover /> : <TodoCover />}</DemoVideo>
+          <figure key={demo.id} className={demo.id}>
+            <DemoVideo {...demo}>
+              {demo.id === "todo-block" && <TodoCover />}
+              {demo.id === "touchfish" && <TouchFishCover />}
+              {demo.id === "mediary" && <CinemaTicket />}
+            </DemoVideo>
             <figcaption>
               <div>
                 <h3>{demo.title}</h3>
