@@ -1,4 +1,5 @@
-import { ArrowUp, ArrowUpRight, CirclePlay, Play } from "lucide-react";
+import { ArticleReader } from "@/components/article-reader";
+import { ArrowUp, ArrowUpRight, Check, CirclePlay, Play } from "lucide-react";
 import type { ReactNode } from "react";
 import { ConferenceGallery, DemoVideo, PublicationImage } from "@/components/home-media";
 import { TodoCover } from "@/components/todo-cover";
@@ -7,6 +8,7 @@ import { getFeaturedArticles } from "@/lib/articles";
 import { conferencePhoto } from "@/lib/photography";
 import { albums, demos, experience, profile, publications, talk, tools } from "@/lib/site-content";
 import "./home.css";
+import "./studio.css";
 
 function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -18,32 +20,50 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
 
 function Introduction() {
   return (
-    <section className="intro" aria-labelledby="name">
-      <div className="intro-photo">
-        <img
-          {...conferencePhoto(talk.portrait, "(max-width: 760px) 114vw, (max-width: 1700px) 100vw, 1700px")}
-          alt="宋科儒在 AiDD 研发数字峰会深圳站演讲"
-          fetchPriority="high"
-        />
-      </div>
+    <section className="studio-hero" aria-labelledby="name">
       <div className="portfolio-width">
-        <nav aria-label="主导航">
-          <a href="#talks">演讲</a>
-          <a href="#notes">文章</a>
-          <a href="#work">作品</a>
-          <a href="#experience">关于我</a>
-        </nav>
-        <div className="intro-copy">
-          <h1 id="name">{profile.name} <span>{profile.role}</span></h1>
-          <p>
-            <span>在阿里国际电商做研发 5 年，连续 4 年绩效优秀</span>
-            <span>主导商品 Agent 和 AI 问答产品「问大家」的研发</span>
-            <span>受邀在 2025 云栖大会分享 AI 编程实践</span>
-          </p>
-          <a className="intro-play" href={talk.replay} target="_blank" rel="noreferrer">
-            <span className="play-icon"><Play fill="currentColor" strokeWidth={1.2} size={20} aria-hidden="true" /></span>
-            <span>用 Qoder 读懂老项目<small>观看 AiDD 深圳站现场演讲</small></span>
-          </a>
+        <header className="studio-bar">
+          <a href="#top" className="studio-mark">科儒<small>个人数字工作室</small></a>
+          <nav aria-label="主导航">
+            <a href="#talks">演讲</a>
+            <a href="#notes">文章</a>
+            <a href="#work">作品</a>
+            <a href="#experience">关于我</a>
+          </nav>
+        </header>
+        <div className="studio-scene">
+          <div className="studio-bio">
+            <div className="identity">
+              <img src="/images/profile-songkeru.webp" width="90" height="90" alt="" />
+              <h1 id="name">{profile.name} <small>{profile.role}</small></h1>
+            </div>
+            <p>在阿里国际电商做了 5 年研发，主导了商品 Agent 和 AI 问答产品「问大家」</p>
+            <p>受邀在 2025 云栖大会分享 AI 编程实践</p>
+            <p>我的两个作品都和键盘有关。Todo&nbsp;Block 让人只用键盘就能拆分待办，TouchFish 配置器让复杂的快捷键也能一键触发</p>
+            <div className="studio-links">
+              <a href={talk.replay} target="_blank" rel="noreferrer"><Play fill="currentColor" size={15} />看 AiDD 现场演讲</a>
+              <a href="/articles/">工程文章 <ArrowUpRight size={16} /></a>
+            </div>
+          </div>
+          <div className="studio-desk">
+            <a className="print" href={talk.replay} target="_blank" rel="noreferrer" aria-label="观看 AiDD 深圳站演讲，用 Qoder 读懂老项目">
+              <img {...conferencePhoto(albums[1].photos[0], "(max-width: 800px) 44vw, 340px")} alt="" />
+              <span><Play fill="currentColor" /> AiDD · 深圳</span>
+            </a>
+            <div className="notebook">
+              <DemoVideo {...demos[0]}>
+                <span className="paper" aria-hidden="true">
+                  <strong><img src="/images/projects/todo-icon.webp" width="32" height="32" alt="" />Todo Block</strong>
+                  {["选出 12 张作品", "安排展览顺序", "核对冲印样张"].map(task => (
+                    <span key={task}><Check size={16} strokeWidth={3} />{task}</span>
+                  ))}
+                </span>
+              </DemoVideo>
+            </div>
+            <div className="keyboard">
+              <DemoVideo {...demos[1]}><TouchFishCover /></DemoVideo>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -83,36 +103,14 @@ function Talks() {
   );
 }
 
-function Articles({ featured, links }: Awaited<ReturnType<typeof getFeaturedArticles>>) {
+function Articles({ articles }: { articles: Awaited<ReturnType<typeof getFeaturedArticles>> }) {
   return (
     <section className="portfolio-section" id="notes" aria-labelledby="notes-title">
       <header>
         <h2 id="notes-title">工程文章</h2>
-        <a href="/articles/">全部文章 <ArrowUpRight size={16} aria-hidden="true" /></a>
+        <a href="/articles/">全部文章</a>
       </header>
-      <div className="reading">
-        {featured && (
-          <a href={`/articles/${featured.slug}/`} className="featured-article">
-            <div className="throughput">
-              <small>256 并发下，单个 worker 每秒审核的行数</small>
-              <div><span>修复前</span>3.66<i aria-hidden="true" /></div>
-              <div><span>修复后</span>8.48<i aria-hidden="true" /></div>
-            </div>
-            <h3>提示词变长，推理反而更快了？<ArrowUpRight size={20} aria-hidden="true" /></h3>
-            <p>vLLM 的缓存块缩小到 800 个 token 后，商品短描述的公共提示词还差 76 个才够一块。补上三条规则示例后，每次要重新计算的部分从 724 个 token 降到了 48 个。</p>
-          </a>
-        )}
-        <ul className="article-links">
-          {links.map(({ slug, title, label, intro }) => (
-            <li key={slug}>
-              <a href={`/articles/${slug}/`} title={title}>
-                <span>{label}<small>{intro}</small></span>
-                <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ArticleReader articles={articles} />
     </section>
   );
 }
@@ -181,7 +179,7 @@ export default async function HomePage() {
         <Introduction />
         <div className="portfolio-width">
           <Talks />
-          <Articles {...articles} />
+          <Articles articles={articles} />
           <Projects />
           <About />
         </div>
